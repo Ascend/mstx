@@ -50,7 +50,7 @@ For details on msTX APIs, refer to [msTX API Reference](docs/en/api_reference/RE
 
 ## 🛠️ Contribution Guide
 
-Contributions are welcome. For details, see the [Contribution Guide](./docs/en/contributing/contributing_guide.md).  
+Contributions are welcome. For details, see the [Contribution Guide](./docs/en/contributing/contributing_guide.md).
 
 ## ⚖️ Related Information
 
@@ -69,6 +69,6 @@ We welcome contributions to the community. If you have any questions or suggesti
 
 ## 🙏 Acknowledgments
 
-This tool is jointly contributed by Huawei Technologies Co., Ltd. and developers.
+This tool is jointly developed by Huawei Technologies Co., Ltd. and developers.
 
-Thanks for every PR from the community, and contributions are welcome.
+Thank you to everyone in the community for your PRs. We warmly welcome your contributions.
