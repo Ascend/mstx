@@ -29,7 +29,7 @@
 
 **函数原型<a id="section1121883194711"></a>**
 
-```python
+```c
 mstxDomainHandle_t mstxDomainCreateA(const char* id)
 ```
 
@@ -47,6 +47,6 @@ mstxDomainHandle_t mstxDomainCreateA(const char* id)
 
 **调用示例<a id="zh-cn_topic_0000002180600114_section16621124213476"></a>**
 
-```python
+```c
 mstxDomainHandle_t domain = mstxDomainCreateA("sample")
 ```

@@ -50,7 +50,7 @@ mstx.range_end(range_id)
 
 **返回值说明<a id="zh-cn_topic_0000001979850148_section16621124213476"></a>**
 
-如果返回0，则表示失败。
+无
 
 **调用示例<a id="zh-cn_topic_0000001979850148_section377820328555"></a>**
 

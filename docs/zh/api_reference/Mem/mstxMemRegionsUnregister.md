@@ -56,7 +56,7 @@ void mstxMemRegionsUnregister(mstxDomainHandle_t domain, mstxMemRegionsUnregiste
 </td>
 <td class="cellrowborder" valign="top" width="21.002100210021005%" headers="mcps1.2.4.1.2 "><p id="zh-cn_topic_0000002180600118_p1920117129516"><a name="zh-cn_topic_0000002180600118_p1920117129516"></a><a name="zh-cn_topic_0000002180600118_p1920117129516"></a>输入</p>
 </td>
-<td class="cellrowborder" valign="top" width="50.34503450345035%" headers="mcps1.2.4.1.3 "><p id="zh-cn_topic_0000002180600118_p14824161530710"><a name="zh-cn_topic_0000002180600118_p14824161530710"></a><a name="zh-cn_topic_0000002180600118_p14824161530710"></a>输入的描述信息必须是某一次<a href="../Mem/mstxMemHeapRegister.md">mstxMemHeapRegister</a>的输入描述信息，否则工具将打印提示错误。</p>
+<td class="cellrowborder" valign="top" width="50.34503450345035%" headers="mcps1.2.4.1.3 "><p id="zh-cn_topic_0000002180600118_p14824161530710"><a name="zh-cn_topic_0000002180600118_p14824161530710"></a><a name="zh-cn_topic_0000002180600118_p14824161530710"></a>输入的描述信息必须是某一次<a href="../Mem/mstxMemHeapRegister.md">mstxMemHeapRegister</a>的输入描述信息，否则工具将打印错误提示。</p>
 
 <pre class="screen" id="zh-cn_topic_0000002180600118_screen1854493213265"><a name="zh-cn_topic_0000002180600118_screen1854493213265"></a><a name="zh-cn_topic_0000002180600118_screen1854493213265"></a>typedef enum mstxMemRegionRefType {
     // 通过指针描述内存引用

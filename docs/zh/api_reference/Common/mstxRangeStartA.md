@@ -102,7 +102,7 @@ mstx.range_start(message, stream)
 
 - **Python**调用方法二：
 
-    直接使用Python开发，通过ctypes.CDLL("libms_tools_ext.so")直接引用原mstx的so文件，并使用其中提供的API。
+    直接使用Python开发，通过ctypes.CDLL("libms_tools_ext.so")引用原mstx的so文件，并使用其中提供的API。
 
     ```py
     import mstx

@@ -114,7 +114,7 @@ perms[0].region.refType = MSTX_MEM_REGION_REF_TYPE_HANDLE;
 perms[0].region.handle = handles[0];
 perms[1].flags = MSTX_MEM_PERMISSIONS_REGION_FLAGS_WRITE;
 perms[1].region.refType = MSTX_MEM_REGION_REF_TYPE_HANDLE;
-perms[1].region.handle = handles[0];
+perms[1].region.handle = handles[1];
 permBatch.regionCount = 2;
 permBatch.regionDescArray = perms;
 
