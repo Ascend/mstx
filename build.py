@@ -133,21 +133,22 @@ class BuildManager:
         env["LD_PRELOAD"] = "./test/c/libinjection_test.so"
         self._execute_command([test_binary], cwd=cwd, env=env)
         env["LD_LIBRARY_PATH"] = lib_path
-        self._execute_command([test_binary], cwd=cwd, env=env)
+        self._execute_command([test_lib_binary], cwd=cwd, env=env)
 
         logging.info("Testing %s init with normal env", lang)
         env = os.environ.copy()
         env["MSTX_INJECTION_PATH"] = cwd + "/test/c/libinjection_test.so"
         self._execute_command([test_binary], cwd=cwd, env=env)
         env["LD_LIBRARY_PATH"] = lib_path
-        self._execute_command([test_binary], cwd=cwd, env=env)
+        self._execute_command([test_lib_binary], cwd=cwd, env=env)
+        self._execute_command([f"./test/c/mstx_naming_disabled_{lang}"], cwd=cwd, env=env)
 
         logging.info("Testing %s init with abnormal env", lang)
         env = os.environ.copy()
         env["MSTX_INJECTION_PATH"] = "1234"
         self._execute_command([test_binary], cwd=cwd, env=env)
         env["LD_LIBRARY_PATH"] = lib_path
-        self._execute_command([test_binary], cwd=cwd, env=env)
+        self._execute_command([test_lib_binary], cwd=cwd, env=env)
 
     def _run_python_tests(self, build_dir):
         """运行 Python 单元测试，覆盖无初始化 / preload / 正常环境 / 异常环境等场景。"""

@@ -19,92 +19,108 @@
 #error Do not include this file directly, please include msToolsExt.h instead.
 #endif
 
-MSTX_INNER_FUNC_DEFINE void mstxMarkAInit(const char* message, aclrtStream stream)
-{
+MSTX_INNER_FUNC_DEFINE void mstxMarkAInit(const char *message, aclrtStream stream) {
     mstxInitOnce();
     return mstxMarkA(message, stream);
 }
 
-MSTX_INNER_FUNC_DEFINE mstxRangeId mstxRangeStartAInit(const char* message, aclrtStream stream)
-{
+MSTX_INNER_FUNC_DEFINE mstxRangeId mstxRangeStartAInit(const char *message, aclrtStream stream) {
     mstxInitOnce();
     return mstxRangeStartA(message, stream);
 }
 
-MSTX_INNER_FUNC_DEFINE void mstxRangeEndInit(mstxRangeId id)
-{
+MSTX_INNER_FUNC_DEFINE void mstxRangeEndInit(mstxRangeId id) {
     mstxInitOnce();
     return mstxRangeEnd(id);
 }
 
-MSTX_INNER_FUNC_DEFINE void mstxGetToolIdInit(uint64_t *id)
-{
+MSTX_INNER_FUNC_DEFINE void mstxGetToolIdInit(uint64_t *id) {
     mstxInitOnce();
     return mstxGetToolId(id);
 }
 
-MSTX_INNER_FUNC_DEFINE mstxMemHeapHandle_t mstxMemHeapRegisterInit(mstxDomainHandle_t domain,
-                                                                   mstxMemHeapDesc_t const *desc)
-{
+MSTX_INNER_FUNC_DEFINE mstxMemHeapHandle_t mstxMemHeapRegisterInit(
+    mstxDomainHandle_t domain, mstxMemHeapDesc_t const *desc) {
     mstxInitOnce();
     return mstxMemHeapRegister(domain, desc);
 }
 
-MSTX_INNER_FUNC_DEFINE void mstxMemHeapUnregisterInit(mstxDomainHandle_t domain, mstxMemHeapHandle_t heap)
-{
+MSTX_INNER_FUNC_DEFINE void mstxMemHeapUnregisterInit(mstxDomainHandle_t domain, mstxMemHeapHandle_t heap) {
     mstxInitOnce();
     return mstxMemHeapUnregister(domain, heap);
 }
 
-MSTX_INNER_FUNC_DEFINE void mstxMemRegionsRegisterInit(mstxDomainHandle_t domain,
-                                                       mstxMemRegionsRegisterBatch_t const *desc)
-{
+MSTX_INNER_FUNC_DEFINE void mstxMemRegionsRegisterInit(
+    mstxDomainHandle_t domain, mstxMemRegionsRegisterBatch_t const *desc) {
     mstxInitOnce();
     return mstxMemRegionsRegister(domain, desc);
 }
 
-MSTX_INNER_FUNC_DEFINE void mstxMemRegionsUnregisterInit(mstxDomainHandle_t domain,
-                                                         mstxMemRegionsUnregisterBatch_t const *desc)
-{
+MSTX_INNER_FUNC_DEFINE void mstxMemRegionsUnregisterInit(
+    mstxDomainHandle_t domain, mstxMemRegionsUnregisterBatch_t const *desc) {
     mstxInitOnce();
     return mstxMemRegionsUnregister(domain, desc);
 }
 
-MSTX_INNER_FUNC_DEFINE void mstxMemPermissionsAssignInit(mstxDomainHandle_t domain,
-                                                         mstxMemPermissionsAssignBatch_t const *desc)
-{
+MSTX_INNER_FUNC_DEFINE void mstxMemPermissionsAssignInit(
+    mstxDomainHandle_t domain, mstxMemPermissionsAssignBatch_t const *desc) {
     mstxInitOnce();
     return mstxMemPermissionsAssign(domain, desc);
 }
 
-MSTX_INNER_FUNC_DEFINE mstxDomainHandle_t mstxDomainCreateAInit(const char *name)
-{
+MSTX_INNER_FUNC_DEFINE mstxDomainHandle_t mstxDomainCreateAInit(const char *name) {
     mstxInitOnce();
     return mstxDomainCreateA(name);
 }
 
-MSTX_INNER_FUNC_DEFINE void mstxDomainDestroyInit(mstxDomainHandle_t domain)
-{
+MSTX_INNER_FUNC_DEFINE void mstxDomainDestroyInit(mstxDomainHandle_t domain) {
     mstxInitOnce();
     return mstxDomainDestroy(domain);
 }
 
-MSTX_INNER_FUNC_DEFINE void mstxDomainMarkAInit(mstxDomainHandle_t domain, const char *message, aclrtStream stream)
-{
+MSTX_INNER_FUNC_DEFINE void mstxDomainMarkAInit(mstxDomainHandle_t domain, const char *message, aclrtStream stream) {
     mstxInitOnce();
     return mstxDomainMarkA(domain, message, stream);
 }
 
-MSTX_INNER_FUNC_DEFINE mstxRangeId mstxDomainRangeStartAInit(mstxDomainHandle_t domain, const char *message,
-                                                             aclrtStream stream)
-{
+MSTX_INNER_FUNC_DEFINE mstxRangeId mstxDomainRangeStartAInit(
+    mstxDomainHandle_t domain, const char *message, aclrtStream stream) {
     mstxInitOnce();
     return mstxDomainRangeStartA(domain, message, stream);
 }
 
-MSTX_INNER_FUNC_DEFINE void mstxDomainRangeEndInit(mstxDomainHandle_t domain, mstxRangeId id)
-{
+MSTX_INNER_FUNC_DEFINE void mstxDomainRangeEndInit(mstxDomainHandle_t domain, mstxRangeId id) {
     mstxInitOnce();
     return mstxDomainRangeEnd(domain, id);
+}
+MSTX_INNER_FUNC_DEFINE void mstxNameOsThreadAInit(uint32_t threadId, const char *name) {
+    mstxInitOnce();
+    mstxNameOsThreadA(threadId, name);
+}
+
+MSTX_INNER_FUNC_DEFINE void mstxNameRtDeviceAInit(int32_t device, const char *name) {
+    mstxInitOnce();
+    mstxNameRtDeviceA(device, name);
+}
+
+MSTX_INNER_FUNC_DEFINE void mstxNameRtStreamAInit(aclrtStream stream, const char *name) {
+    mstxInitOnce();
+    mstxNameRtStreamA(stream, name);
+}
+
+MSTX_INNER_FUNC_DEFINE void mstxNameRtEventAInit(aclrtEvent event, const char *name) {
+    mstxInitOnce();
+    mstxNameRtEventA(event, name);
+}
+
+MSTX_INNER_FUNC_DEFINE void mstxNameCategoryAInit(uint32_t category, const char *name) {
+    mstxInitOnce();
+    mstxNameCategoryA(category, name);
+}
+
+MSTX_INNER_FUNC_DEFINE mstxResourceHandle_t mstxNameResourceInit(
+    mstxDomainHandle_t domain, const mstxResourceAttributes_t *attr) {
+    mstxInitOnce();
+    return mstxNameResource(domain, attr);
 }
 #endif

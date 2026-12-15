@@ -18,6 +18,9 @@
 #include <thread>
 #include <vector>
 #include <dlfcn.h>
+#define MSTX_NO_IMPL
+#include "mstx/ms_tools_ext.h"
+#include "resource_name_test.h"
 
 #ifdef LANG_C_TEST
 #define EXTERN extern "C"
@@ -27,15 +30,33 @@
 
 const int TEST_RANGE_ID = 123456;
 
-using mstxRangeId = uint64_t;
-using aclrtStream = void(*);
-using mstxMarkAFunc = void (*)(const char* message, aclrtStream stream);
-using mstxRangeStartAFunc = mstxRangeId (*)(const char* message, aclrtStream stream);
-using mstxRangeEndFunc = void (*)(mstxRangeId id);
 using GetRangeStateFunc = int (*)(void);
 using GetMarkMessageFunc = char (*)(int index);
 
 EXTERN void MstxInit();
+
+TEST(ResourceNaming, shared_library_exports_and_forwarding)
+{
+    void *handle = dlopen("libms_tools_ext.so", RTLD_NOW | RTLD_LOCAL);
+    ASSERT_NE(handle, nullptr);
+    ResourceNamingApi api = {
+        reinterpret_cast<decltype(api.thread)>(dlsym(handle, "mstxNameOsThreadA")),
+        reinterpret_cast<decltype(api.device)>(dlsym(handle, "mstxNameRtDeviceA")),
+        reinterpret_cast<decltype(api.stream)>(dlsym(handle, "mstxNameRtStreamA")),
+        reinterpret_cast<decltype(api.event)>(dlsym(handle, "mstxNameRtEventA")),
+        reinterpret_cast<decltype(api.category)>(dlsym(handle, "mstxNameCategoryA")),
+        reinterpret_cast<decltype(api.context)>(dlsym(handle, "mstxNameRtContextA")),
+        reinterpret_cast<decltype(api.domainCategory)>(dlsym(handle, "mstxDomainNameCategoryA"))};
+    ASSERT_NE(api.thread, nullptr);
+    ASSERT_NE(api.device, nullptr);
+    ASSERT_NE(api.stream, nullptr);
+    ASSERT_NE(api.event, nullptr);
+    ASSERT_NE(api.category, nullptr);
+    ASSERT_NE(api.context, nullptr);
+    ASSERT_NE(api.domainCategory, nullptr);
+    CheckResourceNaming(api);
+    EXPECT_EQ(dlclose(handle), 0);
+}
 
 void TestMultiThreadInit()
 {

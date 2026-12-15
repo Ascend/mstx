@@ -21,6 +21,7 @@
 #define MSTX_NO_IMPL
 #include "mstx/ms_tools_ext.h"
 #undef MSTX_NO_IMPL
+#include "resource_name_test.h"
 
 #ifdef LANG_C_TEST
 #define EXTERN extern "C"
@@ -53,6 +54,44 @@ EXTERN int MstxGetModuleFuncTableTest(mstxFuncModule module, mstxFuncTable* outT
 EXTERN void MstxInit();
 EXTERN void RefreshUninitMstxContextFuncPtrTest(int forceNull);
 EXTERN int CheckFuncPointerAllNull();
+
+EXTERN void MstxNameOsThreadATest(uint32_t id, const char *name);
+EXTERN void MstxNameRtDeviceATest(int32_t id, const char *name);
+EXTERN void MstxNameRtStreamATest(aclrtStream stream, const char *name);
+EXTERN void MstxNameRtEventATest(aclrtEvent event, const char *name);
+EXTERN void MstxNameCategoryATest(uint32_t category, const char *name);
+EXTERN void MstxNameRtContextATest(aclrtContext context, const char *name);
+EXTERN void MstxDomainNameCategoryATest(mstxDomainHandle_t domain, uint32_t category, const char *name);
+
+TEST(ResourceNaming, preserves_existing_naming_module_layout)
+{
+    EXPECT_EQ(MSTX_API_MODULE_CORE_NAME, 4);
+    EXPECT_EQ(MSTX_API_CORE_NAME_OS_THREAD, 1);
+    EXPECT_EQ(MSTX_API_CORE_NAME_DEVICE, 2);
+    EXPECT_EQ(MSTX_API_CORE_NAME_STREAM, 3);
+    EXPECT_EQ(MSTX_API_CORE_NAME_EVENT, 4);
+    EXPECT_EQ(MSTX_API_CORE_NAME_CATEGORY, 5);
+    EXPECT_EQ(MSTX_API_CORE_RESOURCE_CREATE, 6);
+    mstxFuncTable table = nullptr;
+    unsigned int size = 0;
+    ASSERT_EQ(MstxGetModuleFuncTableTest(MSTX_API_MODULE_CORE_NAME, &table, &size), MSTX_SUCCESS);
+    ASSERT_EQ(size, 7U);
+    ASSERT_NE(table, nullptr);
+    EXPECT_EQ(table[0], nullptr);
+    for (unsigned int slot = 1; slot < size; ++slot) {
+        EXPECT_NE(table[slot], nullptr);
+    }
+}
+
+TEST(ResourceNaming, header_calls_and_first_call_initialization)
+{
+    ResourceNamingApi api = {MstxNameOsThreadATest, MstxNameRtDeviceATest, MstxNameRtStreamATest,
+                            MstxNameRtEventATest, MstxNameCategoryATest, MstxNameRtContextATest,
+                            MstxDomainNameCategoryATest};
+    CheckResourceNaming(api, MstxDeInit);
+    EXPECT_NE(GetInitResult(), 0);
+    MstxDeInit();
+}
 
 void TestMultiThreadInit()
 {
@@ -340,7 +379,7 @@ TEST(CoreApi, test_init_with_domain_createA_expect_init_success)
     MstxDomainCreateATest("domain");
     ASSERT_TRUE(GetInitResult() != 0);
 }
- 
+
 TEST(CoreApi, test_init_with_domain_destroy_expect_init_success)
 {
     MstxDeInit();

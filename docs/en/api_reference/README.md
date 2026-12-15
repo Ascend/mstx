@@ -29,3 +29,10 @@ Replace `${INSTALL_DIR}` with the file storage path after CANN software installa
 |[mstxMemRegionsUnregister](./Mem/mstxMemRegionsUnregister.md)|Unregisters secondary allocation of a memory pool.|
 |[mstxMemHeapUnregister](./Mem/mstxMemHeapUnregister.md)|When a memory pool is unregistered, the associated regions are also unregistered.|
 |[mstxMemPermissionsAssign](./Mem/mstxMemPermissionsAssign.md)|Specify permissions for a virtual memory region.|
+|[mstxNameCategoryA](./Common/resource_naming.md)|Names a category in the default domain.|
+|[mstxDomainNameCategoryA](./Common/resource_naming.md)|Names a category in the specified domain.|
+|[mstxNameOsThreadA](./Common/resource_naming.md)|Names an OS thread in the current process.|
+|[mstxNameRtContextA](./Common/resource_naming.md)|Names an AscendCL context.|
+|[mstxNameRtStreamA](./Common/resource_naming.md)|Names an AscendCL stream.|
+|[mstxNameRtEventA](./Common/resource_naming.md)|Names an AscendCL event.|
+|[mstxNameRtDeviceA](./Common/resource_naming.md)|Names an AscendCL device.|

@@ -28,7 +28,7 @@ int CheckFuncPointerAllNull(void)
     }
     if (g_mstxContext.mstxRangeEndPtr != NULL) {
         return 0;
-    }    
+    }
     if (g_mstxContext.mstxGetToolIdPtr != NULL) {
         return 0;
     }
@@ -60,6 +60,14 @@ int CheckFuncPointerAllNull(void)
         return 0;
     }
     if (g_mstxContext.mstxDomainRangeEndPtr != NULL) {
+        return 0;
+    }
+    if (g_mstxContext.mstxNameOsThreadAPtr != NULL ||
+        g_mstxContext.mstxNameRtDeviceAPtr != NULL ||
+        g_mstxContext.mstxNameRtStreamAPtr != NULL ||
+        g_mstxContext.mstxNameRtEventAPtr != NULL ||
+        g_mstxContext.mstxNameCategoryAPtr != NULL ||
+        g_mstxContext.mstxNameResourcePtr != NULL) {
         return 0;
     }
     return 1;
@@ -155,6 +163,12 @@ void MstxDeInit(void)
     g_mstxContext.mstxDomainRangeEndPtr = mstxDomainRangeEndInit;
 
     g_mstxContext.mstxGetToolIdPtr = mstxGetToolIdInit;
+    g_mstxContext.mstxNameOsThreadAPtr = mstxNameOsThreadAInit;
+    g_mstxContext.mstxNameRtDeviceAPtr = mstxNameRtDeviceAInit;
+    g_mstxContext.mstxNameRtStreamAPtr = mstxNameRtStreamAInit;
+    g_mstxContext.mstxNameRtEventAPtr = mstxNameRtEventAInit;
+    g_mstxContext.mstxNameCategoryAPtr = mstxNameCategoryAInit;
+    g_mstxContext.mstxNameResourcePtr = mstxNameResourceInit;
 }
 
 void MstxInit(void)
@@ -170,4 +184,40 @@ int MstxGetModuleFuncTableTest(mstxFuncModule module, mstxFuncTable* outTable, u
 void RefreshUninitMstxContextFuncPtrTest(int forceNull)
 {
     refreshUninitMstxContextFuncPtr(forceNull);
+}
+
+
+void MstxNameOsThreadATest(uint32_t id, const char *name)
+{
+    mstxNameOsThreadA(id, name);
+}
+
+void MstxNameRtDeviceATest(int32_t id, const char *name)
+{
+    mstxNameRtDeviceA(id, name);
+}
+
+void MstxNameRtStreamATest(aclrtStream stream, const char *name)
+{
+    mstxNameRtStreamA(stream, name);
+}
+
+void MstxNameRtEventATest(aclrtEvent event, const char *name)
+{
+    mstxNameRtEventA(event, name);
+}
+
+void MstxNameCategoryATest(uint32_t category, const char *name)
+{
+    mstxNameCategoryA(category, name);
+}
+
+void MstxNameRtContextATest(aclrtContext context, const char *name)
+{
+    mstxNameRtContextA(context, name);
+}
+
+void MstxDomainNameCategoryATest(mstxDomainHandle_t domain, uint32_t category, const char *name)
+{
+    mstxDomainNameCategoryA(domain, category, name);
 }

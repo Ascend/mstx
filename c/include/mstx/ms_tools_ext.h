@@ -40,11 +40,13 @@ extern "C" {
 #define MSTX_TOOL_MSLEAKS_ID 0x1003
 
 typedef uint64_t mstxRangeId;
-typedef void* aclrtStream;
+typedef void *aclrtStream;
+typedef void *aclrtContext;
+typedef void *aclrtEvent;
 
 struct mstxDomainRegistration_st;
 typedef struct mstxDomainRegistration_st mstxDomainRegistration_t;
-typedef mstxDomainRegistration_t* mstxDomainHandle_t;
+typedef mstxDomainRegistration_t *mstxDomainHandle_t;
 
 /**
  * @ingroup MSTX
@@ -129,6 +131,21 @@ MSTX_DECLSPEC void mstxDomainRangeEnd(mstxDomainHandle_t domain, mstxRangeId id)
  *                 or this function is not registered by tool, `id` will be set to MSTX_TOOL_INVALID_ID.
  */
 MSTX_DECLSPEC void mstxGetToolId(uint64_t *id);
+
+/**
+ * Name a resource for an injected tool. Names and opaque handles are passed
+ * synchronously; the tool must copy names it retains after the call returns.
+ * Calls have no effect when no naming callback is registered.
+ */
+MSTX_DECLSPEC void mstxNameOsThreadA(uint32_t threadId, const char *name);
+MSTX_DECLSPEC void mstxNameRtDeviceA(int32_t device, const char *name);
+MSTX_DECLSPEC void mstxNameRtStreamA(aclrtStream stream, const char *name);
+MSTX_DECLSPEC void mstxNameRtEventA(aclrtEvent event, const char *name);
+/* Names a category in the default domain through the category callback. */
+MSTX_DECLSPEC void mstxNameCategoryA(uint32_t category, const char *name);
+MSTX_DECLSPEC void mstxNameRtContextA(aclrtContext context, const char *name);
+/* Uses the resource callback even when a null domain selects the default domain. */
+MSTX_DECLSPEC void mstxDomainNameCategoryA(mstxDomainHandle_t domain, uint32_t category, const char *name);
 
 #ifdef __cplusplus
 } // extern "C"

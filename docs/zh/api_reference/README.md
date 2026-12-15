@@ -29,3 +29,10 @@
 |[mstxMemRegionsUnregister](./Mem/mstxMemRegionsUnregister.md)|注销内存池二次分配。|
 |[mstxMemHeapUnregister](./Mem/mstxMemHeapUnregister.md)|注销内存池时，与之关联的Regions将一并被注销。|
 |[mstxMemPermissionsAssign](./Mem/mstxMemPermissionsAssign.md)|为虚拟内存区间指定权限。|
+|[mstxNameCategoryA](./Common/resource_naming.md)|命名默认域中的category。|
+|[mstxDomainNameCategoryA](./Common/resource_naming.md)|命名指定域中的category。|
+|[mstxNameOsThreadA](./Common/resource_naming.md)|命名当前进程中的OS线程。|
+|[mstxNameRtContextA](./Common/resource_naming.md)|命名AscendCL context。|
+|[mstxNameRtStreamA](./Common/resource_naming.md)|命名AscendCL stream。|
+|[mstxNameRtEventA](./Common/resource_naming.md)|命名AscendCL event。|
+|[mstxNameRtDeviceA](./Common/resource_naming.md)|命名AscendCL device。|

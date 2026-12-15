@@ -19,8 +19,7 @@
 #error Do not include this file directly, please include msToolsExt.h instead(except when MSTX_NO_IMPL is defined).
 #endif
 
-MSTX_DECLSPEC void mstxMarkA(const char *message, aclrtStream stream)
-{
+MSTX_DECLSPEC void mstxMarkA(const char *message, aclrtStream stream) {
 #ifndef MSTX_DISABLE
     mstxMarkAFunc local = g_mstxContext.mstxMarkAPtr;
     if (local != 0) {
@@ -29,8 +28,7 @@ MSTX_DECLSPEC void mstxMarkA(const char *message, aclrtStream stream)
 #endif // MSTX_DISABLE
 }
 
-MSTX_DECLSPEC mstxRangeId mstxRangeStartA(const char *message, aclrtStream stream)
-{
+MSTX_DECLSPEC mstxRangeId mstxRangeStartA(const char *message, aclrtStream stream) {
 #ifndef MSTX_DISABLE
     mstxRangeStartAFunc local = g_mstxContext.mstxRangeStartAPtr;
     if (local != 0) {
@@ -43,8 +41,7 @@ MSTX_DECLSPEC mstxRangeId mstxRangeStartA(const char *message, aclrtStream strea
 #endif // MSTX_DISABLE
 }
 
-MSTX_DECLSPEC void mstxRangeEnd(mstxRangeId id)
-{
+MSTX_DECLSPEC void mstxRangeEnd(mstxRangeId id) {
 #ifndef MSTX_DISABLE
     mstxRangeEndFunc local = g_mstxContext.mstxRangeEndPtr;
     if (local != 0) {
@@ -53,8 +50,7 @@ MSTX_DECLSPEC void mstxRangeEnd(mstxRangeId id)
 #endif // MSTX_DISABLE
 }
 
-MSTX_DECLSPEC mstxMemHeapHandle_t mstxMemHeapRegister(mstxDomainHandle_t domain, mstxMemHeapDesc_t const *desc)
-{
+MSTX_DECLSPEC mstxMemHeapHandle_t mstxMemHeapRegister(mstxDomainHandle_t domain, mstxMemHeapDesc_t const *desc) {
 #ifndef MSTX_DISABLE
     mstxMemHeapRegisterFunc local = g_mstxContext.mstxMemHeapRegisterPtr;
     if (local != NULL) {
@@ -67,8 +63,7 @@ MSTX_DECLSPEC mstxMemHeapHandle_t mstxMemHeapRegister(mstxDomainHandle_t domain,
 #endif // MSTX_DISABLE
 }
 
-MSTX_DECLSPEC void mstxMemHeapUnregister(mstxDomainHandle_t domain, mstxMemHeapHandle_t heap)
-{
+MSTX_DECLSPEC void mstxMemHeapUnregister(mstxDomainHandle_t domain, mstxMemHeapHandle_t heap) {
 #ifndef MSTX_DISABLE
     mstxMemHeapUnregisterFunc local = g_mstxContext.mstxMemHeapUnregisterPtr;
     if (local != NULL) {
@@ -77,8 +72,7 @@ MSTX_DECLSPEC void mstxMemHeapUnregister(mstxDomainHandle_t domain, mstxMemHeapH
 #endif // MSTX_DISABLE
 }
 
-MSTX_DECLSPEC void mstxMemRegionsRegister(mstxDomainHandle_t domain, mstxMemRegionsRegisterBatch_t const *desc)
-{
+MSTX_DECLSPEC void mstxMemRegionsRegister(mstxDomainHandle_t domain, mstxMemRegionsRegisterBatch_t const *desc) {
 #ifndef MSTX_DISABLE
     mstxMemRegionsRegisterFunc local = g_mstxContext.mstxMemRegionsRegisterPtr;
     if (local != NULL) {
@@ -87,8 +81,7 @@ MSTX_DECLSPEC void mstxMemRegionsRegister(mstxDomainHandle_t domain, mstxMemRegi
 #endif // MSTX_DISABLE
 }
 
-MSTX_DECLSPEC void mstxMemRegionsUnregister(mstxDomainHandle_t domain, mstxMemRegionsUnregisterBatch_t const *desc)
-{
+MSTX_DECLSPEC void mstxMemRegionsUnregister(mstxDomainHandle_t domain, mstxMemRegionsUnregisterBatch_t const *desc) {
 #ifndef MSTX_DISABLE
     mstxMemRegionsUnregisterFunc local = g_mstxContext.mstxMemRegionsUnregisterPtr;
     if (local != NULL) {
@@ -97,8 +90,7 @@ MSTX_DECLSPEC void mstxMemRegionsUnregister(mstxDomainHandle_t domain, mstxMemRe
 #endif // MSTX_DISABLE
 }
 
-MSTX_DECLSPEC void mstxMemPermissionsAssign(mstxDomainHandle_t domain, mstxMemPermissionsAssignBatch_t const *desc)
-{
+MSTX_DECLSPEC void mstxMemPermissionsAssign(mstxDomainHandle_t domain, mstxMemPermissionsAssignBatch_t const *desc) {
 #ifndef MSTX_DISABLE
     mstxMemPermissionsAssignFunc local = g_mstxContext.mstxMemPermissionsAssignPtr;
     if (local != NULL) {
@@ -107,8 +99,7 @@ MSTX_DECLSPEC void mstxMemPermissionsAssign(mstxDomainHandle_t domain, mstxMemPe
 #endif // MSTX_DISABLE
 }
 
-MSTX_DECLSPEC mstxDomainHandle_t mstxDomainCreateA(const char *name)
-{
+MSTX_DECLSPEC mstxDomainHandle_t mstxDomainCreateA(const char *name) {
 #ifndef MSTX_DISABLE
     mstxDomainCreateAFunc local = g_mstxContext.mstxDomainCreateAPtr;
     if (local != 0) {
@@ -121,8 +112,7 @@ MSTX_DECLSPEC mstxDomainHandle_t mstxDomainCreateA(const char *name)
 #endif // MSTX_DISABLE
 }
 
-MSTX_DECLSPEC void mstxDomainDestroy(mstxDomainHandle_t domain)
-{
+MSTX_DECLSPEC void mstxDomainDestroy(mstxDomainHandle_t domain) {
 #ifndef MSTX_DISABLE
     mstxDomainDestroyFunc local = g_mstxContext.mstxDomainDestroyPtr;
     if (local != 0) {
@@ -131,8 +121,7 @@ MSTX_DECLSPEC void mstxDomainDestroy(mstxDomainHandle_t domain)
 #endif // MSTX_DISABLE
 }
 
-MSTX_DECLSPEC void mstxDomainMarkA(mstxDomainHandle_t domain, const char *message, aclrtStream stream)
-{
+MSTX_DECLSPEC void mstxDomainMarkA(mstxDomainHandle_t domain, const char *message, aclrtStream stream) {
 #ifndef MSTX_DISABLE
     mstxDomainMarkAFunc local = g_mstxContext.mstxDomainMarkAPtr;
     if (local != 0) {
@@ -141,8 +130,7 @@ MSTX_DECLSPEC void mstxDomainMarkA(mstxDomainHandle_t domain, const char *messag
 #endif
 }
 
-MSTX_DECLSPEC mstxRangeId mstxDomainRangeStartA(mstxDomainHandle_t domain, const char *message, aclrtStream stream)
-{
+MSTX_DECLSPEC mstxRangeId mstxDomainRangeStartA(mstxDomainHandle_t domain, const char *message, aclrtStream stream) {
 #ifndef MSTX_DISABLE
     mstxDomainRangeStartAFunc local = g_mstxContext.mstxDomainRangeStartAPtr;
     if (local != 0) {
@@ -155,8 +143,7 @@ MSTX_DECLSPEC mstxRangeId mstxDomainRangeStartA(mstxDomainHandle_t domain, const
 #endif
 }
 
-MSTX_DECLSPEC void mstxDomainRangeEnd(mstxDomainHandle_t domain, mstxRangeId id)
-{
+MSTX_DECLSPEC void mstxDomainRangeEnd(mstxDomainHandle_t domain, mstxRangeId id) {
 #ifndef MSTX_DISABLE
     mstxDomainRangeEndFunc local = g_mstxContext.mstxDomainRangeEndPtr;
     if (local != 0) {
@@ -165,8 +152,7 @@ MSTX_DECLSPEC void mstxDomainRangeEnd(mstxDomainHandle_t domain, mstxRangeId id)
 #endif
 }
 
-MSTX_DECLSPEC void mstxGetToolId(uint64_t *id)
-{
+MSTX_DECLSPEC void mstxGetToolId(uint64_t *id) {
     if (id == NULL) {
         return;
     }
@@ -180,6 +166,79 @@ MSTX_DECLSPEC void mstxGetToolId(uint64_t *id)
 #else
     *id = MSTX_TOOL_INVALID_ID;
 #endif
+}
+
+MSTX_DECLSPEC void mstxNameOsThreadA(uint32_t threadId, const char *name) {
+#ifndef MSTX_DISABLE
+    mstxNameOsThreadAFunc local = g_mstxContext.mstxNameOsThreadAPtr;
+    if (local != NULL) {
+        (*local)(threadId, name);
+    }
+#endif // MSTX_DISABLE
+}
+
+MSTX_DECLSPEC void mstxNameRtDeviceA(int32_t device, const char *name) {
+#ifndef MSTX_DISABLE
+    mstxNameRtDeviceAFunc local = g_mstxContext.mstxNameRtDeviceAPtr;
+    if (local != NULL) {
+        (*local)(device, name);
+    }
+#endif // MSTX_DISABLE
+}
+
+MSTX_DECLSPEC void mstxNameRtStreamA(aclrtStream stream, const char *name) {
+#ifndef MSTX_DISABLE
+    mstxNameRtStreamAFunc local = g_mstxContext.mstxNameRtStreamAPtr;
+    if (local != NULL) {
+        (*local)(stream, name);
+    }
+#endif // MSTX_DISABLE
+}
+
+MSTX_DECLSPEC void mstxNameRtEventA(aclrtEvent event, const char *name) {
+#ifndef MSTX_DISABLE
+    mstxNameRtEventAFunc local = g_mstxContext.mstxNameRtEventAPtr;
+    if (local != NULL) {
+        (*local)(event, name);
+    }
+#endif // MSTX_DISABLE
+}
+
+MSTX_DECLSPEC void mstxNameCategoryA(uint32_t category, const char *name) {
+#ifndef MSTX_DISABLE
+    mstxNameCategoryAFunc local = g_mstxContext.mstxNameCategoryAPtr;
+    if (local != NULL) {
+        (*local)(category, name);
+    }
+#endif // MSTX_DISABLE
+}
+
+MSTX_INNER_FUNC_DEFINE mstxResourceHandle_t mstxNameResource(
+    mstxDomainHandle_t domain, const mstxResourceAttributes_t *attr) {
+#ifndef MSTX_DISABLE
+    mstxNameResourceFunc local = g_mstxContext.mstxNameResourcePtr;
+    if (local != NULL) {
+        return (*local)(domain, attr);
+    }
+#endif // MSTX_DISABLE
+    return (mstxResourceHandle_t)0;
+}
+
+MSTX_DECLSPEC void mstxNameRtContextA(aclrtContext context, const char *name) {
+#ifndef MSTX_DISABLE
+    mstxResourceAttributes_t attr = {1, sizeof(mstxResourceAttributes_t), MSTX_RESOURCE_TYPE_CONTEXT, {0}, name, 0};
+    attr.identifier.ptrValue = context;
+    (void)mstxNameResource(NULL, &attr);
+#endif // MSTX_DISABLE
+}
+
+MSTX_DECLSPEC void mstxDomainNameCategoryA(mstxDomainHandle_t domain, uint32_t category, const char *name) {
+#ifndef MSTX_DISABLE
+    mstxResourceAttributes_t attr = {
+        1, sizeof(mstxResourceAttributes_t), MSTX_RESOURCE_TYPE_CATEGORY, {0}, name, category};
+    attr.identifier.idValue = category;
+    (void)mstxNameResource(domain, &attr);
+#endif // MSTX_DISABLE
 }
 
 #endif

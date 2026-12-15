@@ -29,26 +29,28 @@
 #include "mstx_types.h"
 
 typedef enum mstxInitState {
-    MSTX_INIT_STATE_UNINITED        = 0,
-    MSTX_INIT_STATE_INITIALIZING    = 1,
-    MSTX_INIT_STATE_COMPLETE        = 2,
-    MSTX_INIT_STATE_FAILED          = 3,
+    MSTX_INIT_STATE_UNINITED = 0,
+    MSTX_INIT_STATE_INITIALIZING = 1,
+    MSTX_INIT_STATE_COMPLETE = 2,
+    MSTX_INIT_STATE_FAILED = 3,
 } mstxInitState;
 
 #if defined(__cplusplus)
-    #define MSTX_INNER_FUNC_DEFINE extern "C" __attribute__((visibility("hidden"))) inline
+#define MSTX_INNER_FUNC_DEFINE extern "C" __attribute__((visibility("hidden"))) inline
 #else
-    #define MSTX_INNER_FUNC_DEFINE __attribute__((visibility("hidden")))
+#define MSTX_INNER_FUNC_DEFINE __attribute__((visibility("hidden")))
 #endif
 
 #ifdef __cplusplus
 extern "C" {
 #endif // _cplusplus
 
-MSTX_INNER_FUNC_DEFINE int mstxGetModuleFuncTable(mstxFuncModule module,
-                                                  mstxFuncTable *outTable, unsigned int *outSize);
+MSTX_INNER_FUNC_DEFINE int mstxGetModuleFuncTable(
+    mstxFuncModule module, mstxFuncTable *outTable, unsigned int *outSize);
 
 MSTX_INNER_FUNC_DEFINE void mstxInitOnce(void);
+MSTX_INNER_FUNC_DEFINE mstxResourceHandle_t mstxNameResource(
+    mstxDomainHandle_t domain, const mstxResourceAttributes_t *attr);
 
 typedef struct MstxContext_t {
     volatile unsigned int initState;
@@ -71,92 +73,85 @@ typedef struct MstxContext_t {
     mstxMemRegionsUnregisterFunc mstxMemRegionsUnregisterPtr;
     mstxMemPermissionsAssignFunc mstxMemPermissionsAssignPtr;
 
-    mstxFuncPointer* funcTableCore[MSTX_API_CORE_SIZE + 1];
-    mstxFuncPointer* funcTableCore2[MSTX_API_CORE2_SIZE + 1];
-    mstxFuncPointer* funcTableMemCore[MSTX_API_CORE_MEM_SIZE + 1];
+    mstxNameOsThreadAFunc mstxNameOsThreadAPtr;
+    mstxNameRtDeviceAFunc mstxNameRtDeviceAPtr;
+    mstxNameRtStreamAFunc mstxNameRtStreamAPtr;
+    mstxNameRtEventAFunc mstxNameRtEventAPtr;
+    mstxNameCategoryAFunc mstxNameCategoryAPtr;
+    mstxNameResourceFunc mstxNameResourcePtr;
+
+    mstxFuncPointer *funcTableCore[MSTX_API_CORE_SIZE + 1];
+    mstxFuncPointer *funcTableCore2[MSTX_API_CORE2_SIZE + 1];
+    mstxFuncPointer *funcTableMemCore[MSTX_API_CORE_MEM_SIZE + 1];
+    mstxFuncPointer *funcTableNameCore[MSTX_API_CORE_NAME_SIZE + 1];
 } MstxContext_t;
 
 #include "mstx_init_defs.h"
 
-__attribute__((visibility("hidden"))) __attribute__ ((weak)) MstxContext_t g_mstxContext = {
-    MSTX_INIT_STATE_UNINITED,
-    mstxGetModuleFuncTable,
+__attribute__((visibility("hidden")))
+__attribute__((weak)) MstxContext_t g_mstxContext = {MSTX_INIT_STATE_UNINITED, mstxGetModuleFuncTable,
     // function implement
-    mstxMarkAInit,
-    mstxRangeStartAInit,
-    mstxRangeEndInit,
-    mstxGetToolIdInit,
+    mstxMarkAInit, mstxRangeStartAInit, mstxRangeEndInit, mstxGetToolIdInit,
 
-    mstxDomainCreateAInit,
-    mstxDomainDestroyInit,
-    mstxDomainMarkAInit,
-    mstxDomainRangeStartAInit,
+    mstxDomainCreateAInit, mstxDomainDestroyInit, mstxDomainMarkAInit, mstxDomainRangeStartAInit,
     mstxDomainRangeEndInit,
 
-    mstxMemHeapRegisterInit,
-    mstxMemHeapUnregisterInit,
-    mstxMemRegionsRegisterInit,
-    mstxMemRegionsUnregisterInit,
+    mstxMemHeapRegisterInit, mstxMemHeapUnregisterInit, mstxMemRegionsRegisterInit, mstxMemRegionsUnregisterInit,
     mstxMemPermissionsAssignInit,
 
+    mstxNameOsThreadAInit, mstxNameRtDeviceAInit, mstxNameRtStreamAInit, mstxNameRtEventAInit, mstxNameCategoryAInit,
+    mstxNameResourceInit,
+
     // function pointers
-    {
-        0,
-        (mstxFuncPointer*)&g_mstxContext.mstxMarkAPtr,
-        (mstxFuncPointer*)&g_mstxContext.mstxRangeStartAPtr,
-        (mstxFuncPointer*)&g_mstxContext.mstxRangeEndPtr,
-        (mstxFuncPointer*)&g_mstxContext.mstxGetToolIdPtr,
-        0
-    },
+    {0, (mstxFuncPointer *)&g_mstxContext.mstxMarkAPtr, (mstxFuncPointer *)&g_mstxContext.mstxRangeStartAPtr,
+        (mstxFuncPointer *)&g_mstxContext.mstxRangeEndPtr, (mstxFuncPointer *)&g_mstxContext.mstxGetToolIdPtr, 0},
 
-    {
-        0,
-        (mstxFuncPointer*)&g_mstxContext.mstxDomainCreateAPtr,
-        (mstxFuncPointer*)&g_mstxContext.mstxDomainDestroyPtr,
-        (mstxFuncPointer*)&g_mstxContext.mstxDomainMarkAPtr,
-        (mstxFuncPointer*)&g_mstxContext.mstxDomainRangeStartAPtr,
-        (mstxFuncPointer*)&g_mstxContext.mstxDomainRangeEndPtr,
-        0
-    },
+    {0, (mstxFuncPointer *)&g_mstxContext.mstxDomainCreateAPtr, (mstxFuncPointer *)&g_mstxContext.mstxDomainDestroyPtr,
+        (mstxFuncPointer *)&g_mstxContext.mstxDomainMarkAPtr,
+        (mstxFuncPointer *)&g_mstxContext.mstxDomainRangeStartAPtr,
+        (mstxFuncPointer *)&g_mstxContext.mstxDomainRangeEndPtr, 0},
 
-    {
-        0,
-        (mstxFuncPointer*)&g_mstxContext.mstxMemHeapRegisterPtr,
-        (mstxFuncPointer*)&g_mstxContext.mstxMemHeapUnregisterPtr,
-        (mstxFuncPointer*)&g_mstxContext.mstxMemRegionsRegisterPtr,
-        (mstxFuncPointer*)&g_mstxContext.mstxMemRegionsUnregisterPtr,
-        (mstxFuncPointer*)&g_mstxContext.mstxMemPermissionsAssignPtr,
-        0
-    }
-};
+    {0, (mstxFuncPointer *)&g_mstxContext.mstxMemHeapRegisterPtr,
+        (mstxFuncPointer *)&g_mstxContext.mstxMemHeapUnregisterPtr,
+        (mstxFuncPointer *)&g_mstxContext.mstxMemRegionsRegisterPtr,
+        (mstxFuncPointer *)&g_mstxContext.mstxMemRegionsUnregisterPtr,
+        (mstxFuncPointer *)&g_mstxContext.mstxMemPermissionsAssignPtr, 0},
+
+    {0, (mstxFuncPointer *)&g_mstxContext.mstxNameOsThreadAPtr, (mstxFuncPointer *)&g_mstxContext.mstxNameRtDeviceAPtr,
+        (mstxFuncPointer *)&g_mstxContext.mstxNameRtStreamAPtr, (mstxFuncPointer *)&g_mstxContext.mstxNameRtEventAPtr,
+        (mstxFuncPointer *)&g_mstxContext.mstxNameCategoryAPtr, (mstxFuncPointer *)&g_mstxContext.mstxNameResourcePtr,
+        0}};
 
 #include "mstx_impl_core.h"
 
 MSTX_INNER_FUNC_DEFINE int mstxGetModuleFuncTable(
-    mstxFuncModule module, mstxFuncTable* outTable, unsigned int* outSize)
-{
+    mstxFuncModule module, mstxFuncTable *outTable, unsigned int *outSize) {
     size_t bytes = 0;
     mstxFuncTable table = (mstxFuncTable)0;
 
     switch (module) {
-        case MSTX_API_MODULE_CORE:
-            table = g_mstxContext.funcTableCore;
-            bytes = sizeof(g_mstxContext.funcTableCore);
-            break;
-        case MSTX_API_MODULE_CORE_DOMAIN:
-            table = g_mstxContext.funcTableCore2;
-            bytes = sizeof(g_mstxContext.funcTableCore2);
-            break;
-        case MSTX_API_MODULE_CORE_MEM:
-            table = g_mstxContext.funcTableMemCore;
-            bytes = sizeof(g_mstxContext.funcTableMemCore);
-            break;
-        default:
-            return MSTX_FAIL;
+    case MSTX_API_MODULE_CORE:
+        table = g_mstxContext.funcTableCore;
+        bytes = sizeof(g_mstxContext.funcTableCore);
+        break;
+    case MSTX_API_MODULE_CORE_DOMAIN:
+        table = g_mstxContext.funcTableCore2;
+        bytes = sizeof(g_mstxContext.funcTableCore2);
+        break;
+    case MSTX_API_MODULE_CORE_MEM:
+        table = g_mstxContext.funcTableMemCore;
+        bytes = sizeof(g_mstxContext.funcTableMemCore);
+        break;
+    case MSTX_API_MODULE_CORE_NAME:
+        table = g_mstxContext.funcTableNameCore;
+        bytes = sizeof(g_mstxContext.funcTableNameCore);
+        break;
+    default:
+        return MSTX_FAIL;
     }
 
     if (outSize) {
-        *outSize = (unsigned int)(bytes / sizeof(mstxFuncPointer*)) - 1;
+        *outSize = (unsigned int)(bytes / sizeof(mstxFuncPointer *)) - 1;
     } else {
         return MSTX_FAIL;
     }
@@ -171,8 +166,7 @@ MSTX_INNER_FUNC_DEFINE int mstxGetModuleFuncTable(
 
 const char *const MSTX_INJECTION_PATH = "MSTX_INJECTION_PATH";
 
-MSTX_INNER_FUNC_DEFINE int mstxInitWithInjectionLib(void)
-{
+MSTX_INNER_FUNC_DEFINE int mstxInitWithInjectionLib(void) {
     const char *const initFuncName = "InitInjectionMstx";
     void *handle = (void *)0;
     char *injectionPath = getenv(MSTX_INJECTION_PATH);
@@ -187,8 +181,7 @@ MSTX_INNER_FUNC_DEFINE int mstxInitWithInjectionLib(void)
     return MSTX_FAIL;
 }
 
-MSTX_INNER_FUNC_DEFINE void refreshUninitMstxCoreFuncPtr(int forceNull)
-{
+MSTX_INNER_FUNC_DEFINE void refreshUninitMstxCoreFuncPtr(int forceNull) {
     if ((g_mstxContext.mstxMarkAPtr == mstxMarkAInit) || forceNull == 1) {
         g_mstxContext.mstxMarkAPtr = (mstxMarkAFunc)0;
     }
@@ -203,8 +196,7 @@ MSTX_INNER_FUNC_DEFINE void refreshUninitMstxCoreFuncPtr(int forceNull)
     }
 }
 
-MSTX_INNER_FUNC_DEFINE void refreshUninitMstxCoreDomainFuncPtr(int forceNull)
-{
+MSTX_INNER_FUNC_DEFINE void refreshUninitMstxCoreDomainFuncPtr(int forceNull) {
     if ((g_mstxContext.mstxDomainCreateAPtr == mstxDomainCreateAInit) || forceNull == 1) {
         g_mstxContext.mstxDomainCreateAPtr = (mstxDomainCreateAFunc)0;
     }
@@ -222,8 +214,7 @@ MSTX_INNER_FUNC_DEFINE void refreshUninitMstxCoreDomainFuncPtr(int forceNull)
     }
 }
 
-MSTX_INNER_FUNC_DEFINE void refreshUninitMstxCoreMemFuncPtr(int forceNull)
-{
+MSTX_INNER_FUNC_DEFINE void refreshUninitMstxCoreMemFuncPtr(int forceNull) {
     if ((g_mstxContext.mstxMemHeapRegisterPtr == mstxMemHeapRegisterInit) || forceNull == 1) {
         g_mstxContext.mstxMemHeapRegisterPtr = (mstxMemHeapRegisterFunc)0;
     }
@@ -241,21 +232,41 @@ MSTX_INNER_FUNC_DEFINE void refreshUninitMstxCoreMemFuncPtr(int forceNull)
     }
 }
 
-MSTX_INNER_FUNC_DEFINE void refreshUninitMstxContextFuncPtr(int forceNull)
-{
+MSTX_INNER_FUNC_DEFINE void refreshUninitMstxCoreNameFuncPtr(int forceNull) {
+    if ((g_mstxContext.mstxNameOsThreadAPtr == mstxNameOsThreadAInit) || forceNull == 1) {
+        g_mstxContext.mstxNameOsThreadAPtr = (mstxNameOsThreadAFunc)0;
+    }
+    if ((g_mstxContext.mstxNameRtDeviceAPtr == mstxNameRtDeviceAInit) || forceNull == 1) {
+        g_mstxContext.mstxNameRtDeviceAPtr = (mstxNameRtDeviceAFunc)0;
+    }
+    if ((g_mstxContext.mstxNameRtStreamAPtr == mstxNameRtStreamAInit) || forceNull == 1) {
+        g_mstxContext.mstxNameRtStreamAPtr = (mstxNameRtStreamAFunc)0;
+    }
+    if ((g_mstxContext.mstxNameRtEventAPtr == mstxNameRtEventAInit) || forceNull == 1) {
+        g_mstxContext.mstxNameRtEventAPtr = (mstxNameRtEventAFunc)0;
+    }
+    if ((g_mstxContext.mstxNameCategoryAPtr == mstxNameCategoryAInit) || forceNull == 1) {
+        g_mstxContext.mstxNameCategoryAPtr = (mstxNameCategoryAFunc)0;
+    }
+    if ((g_mstxContext.mstxNameResourcePtr == mstxNameResourceInit) || forceNull == 1) {
+        g_mstxContext.mstxNameResourcePtr = (mstxNameResourceFunc)0;
+    }
+}
+
+MSTX_INNER_FUNC_DEFINE void refreshUninitMstxContextFuncPtr(int forceNull) {
     refreshUninitMstxCoreFuncPtr(forceNull);
     refreshUninitMstxCoreDomainFuncPtr(forceNull);
     refreshUninitMstxCoreMemFuncPtr(forceNull);
+    refreshUninitMstxCoreNameFuncPtr(forceNull);
 }
 
-MSTX_INNER_FUNC_DEFINE void mstxInitOnce()
-{
+MSTX_INNER_FUNC_DEFINE void mstxInitOnce() {
     if (g_mstxContext.initState == MSTX_INIT_STATE_COMPLETE) {
         return;
     }
     __sync_synchronize();
-    int state = __sync_val_compare_and_swap(&g_mstxContext.initState,
-                                            MSTX_INIT_STATE_UNINITED, MSTX_INIT_STATE_INITIALIZING);
+    int state =
+        __sync_val_compare_and_swap(&g_mstxContext.initState, MSTX_INIT_STATE_UNINITED, MSTX_INIT_STATE_INITIALIZING);
     if (state == MSTX_INIT_STATE_UNINITED) {
         int result = mstxInitWithInjectionLib();
         refreshUninitMstxContextFuncPtr(result != MSTX_SUCCESS);
@@ -264,7 +275,7 @@ MSTX_INNER_FUNC_DEFINE void mstxInitOnce()
     } else {
         __sync_synchronize();
         while ((g_mstxContext.initState != MSTX_INIT_STATE_COMPLETE) &&
-                (g_mstxContext.initState != MSTX_INIT_STATE_FAILED)) {
+            (g_mstxContext.initState != MSTX_INIT_STATE_FAILED)) {
             sched_yield();
             __sync_synchronize();
         }

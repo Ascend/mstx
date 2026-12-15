@@ -36,5 +36,10 @@ else()
     set(CMAKE_C_COMPILER "g++")
 endif()
 
-target_include_directories(mstx_test_lib_${LANG} PUBLIC ${gtest_header})
+target_include_directories(mstx_test_lib_${LANG} PUBLIC ${gtest_header} ${MSTX_HEADER})
 target_link_libraries(mstx_test_lib_${LANG} gtest_main dl pthread)
+
+# Compile disabled naming calls in both the C and CPP test configurations.
+add_executable(mstx_naming_disabled_${LANG} test_naming_disabled.c)
+target_include_directories(mstx_naming_disabled_${LANG} PRIVATE ${MSTX_HEADER})
+target_link_libraries(mstx_naming_disabled_${LANG} dl)

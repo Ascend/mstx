@@ -17,6 +17,7 @@
 #define MSTX_NO_IMPL
 #include <mstx/ms_tools_ext.h>
 #include <cstdio>
+#include <cstdlib>
 int g_rangeState = 0;
 char g_message[5] = {'\0'};
 const int TEST_RANGE_ID = 123456;
@@ -50,18 +51,18 @@ extern "C" const char *GetDomainMarkMessage()
     return g_domainMarkMessage;
 }
 
-void mstxMarkA(const char* message, aclrtStream stream)
+void StubMarkA(const char* message, aclrtStream stream)
 {
     g_message[0] = (*message);
 }
 
-mstxRangeId mstxRangeStartA(const char* message, aclrtStream stream)
+mstxRangeId StubRangeStartA(const char* message, aclrtStream stream)
 {
     g_rangeState = 1;
     return TEST_RANGE_ID;
 }
 
-void mstxRangeEnd(mstxRangeId id)
+void StubRangeEnd(mstxRangeId id)
 {
     g_rangeState = 0;
 }
@@ -70,34 +71,34 @@ void mstxRangeTest(mstxRangeId id)
 {
 }
 
-mstxDomainHandle_t mstxDomainCreateA(const char* name)
+mstxDomainHandle_t StubDomainCreateA(const char* name)
 {
     g_domainState = 1;
     return &g_domain;
 }
 
-void mstxDomainDestroy(mstxDomainHandle_t domain)
+void StubDomainDestroy(mstxDomainHandle_t domain)
 {
     g_domainState = 0;
 }
 
-void mstxDomainMarkA(mstxDomainHandle_t domain, const char* message, aclrtStream stream)
+void StubDomainMarkA(mstxDomainHandle_t domain, const char* message, aclrtStream stream)
 {
     g_domainMarkMessage = message;
 }
 
-void mstxGetToolId(uint64_t *id)
+void StubGetToolId(uint64_t *id)
 {
     *id = TOOL_ID;
 }
 
-mstxRangeId mstxDomainRangeStartA(mstxDomainHandle_t domain, const char* message, aclrtStream stream)
+mstxRangeId StubDomainRangeStartA(mstxDomainHandle_t domain, const char* message, aclrtStream stream)
 {
     g_rangeState = 1;
     return TEST_RANGE_ID;
 }
 
-void mstxDomainRangeEnd(mstxDomainHandle_t domain, mstxRangeId id)
+void StubDomainRangeEnd(mstxDomainHandle_t domain, mstxRangeId id)
 {
     g_rangeState = 0;
 }
@@ -119,10 +120,10 @@ int getFuncTableForCore(mstxGetModuleFuncTableFunc getFuncTable)
         return MSTX_FAIL;
     }
     mstxFuncPointer func_list[] = {
-        (mstxFuncPointer)mstxMarkA,
-        (mstxFuncPointer)mstxRangeStartA,
-        (mstxFuncPointer)mstxRangeEnd,
-        (mstxFuncPointer)mstxGetToolId,
+        (mstxFuncPointer)StubMarkA,
+        (mstxFuncPointer)StubRangeStartA,
+        (mstxFuncPointer)StubRangeEnd,
+        (mstxFuncPointer)StubGetToolId,
         (mstxFuncPointer)mstxRangeTest,
     };
     for (size_t i = 0; i < sizeof(func_list)/sizeof(mstxFuncPointer); i++) {
@@ -143,11 +144,11 @@ int getFuncTableForCore2(mstxGetModuleFuncTableFunc getFuncTable)
         return MSTX_FAIL;
     }
     mstxFuncPointer func_list[] = {
-        (mstxFuncPointer)mstxDomainCreateA,
-        (mstxFuncPointer)mstxDomainDestroy,
-        (mstxFuncPointer)mstxDomainMarkA,
-        (mstxFuncPointer)mstxDomainRangeStartA,
-        (mstxFuncPointer)mstxDomainRangeEnd,
+        (mstxFuncPointer)StubDomainCreateA,
+        (mstxFuncPointer)StubDomainDestroy,
+        (mstxFuncPointer)StubDomainMarkA,
+        (mstxFuncPointer)StubDomainRangeStartA,
+        (mstxFuncPointer)StubDomainRangeEnd,
         (mstxFuncPointer)mstxDomainTest,
     };
     for (size_t i = 0; i < sizeof(func_list)/sizeof(mstxFuncPointer); i++) {
@@ -159,9 +160,107 @@ int getFuncTableForCore2(mstxGetModuleFuncTableFunc getFuncTable)
     return MSTX_SUCCESS;
 }
 
+namespace {
+mstxResourceAttributes_t resourceNameAttributes{};
+mstxDomainHandle_t resourceNameDomain = nullptr;
+uint32_t resourceNameCount = 0;
+
+void SaveResourceName(mstxResourceType type, uint64_t identifier, const char *name)
+{
+    resourceNameAttributes = {};
+    resourceNameAttributes.version = 1;
+    resourceNameAttributes.size = sizeof(resourceNameAttributes);
+    resourceNameAttributes.resourceType = type;
+    resourceNameAttributes.identifier.idValue = identifier;
+    resourceNameAttributes.name = name;
+    resourceNameDomain = nullptr;
+    ++resourceNameCount;
+}
+
+void NameThreadCallback(uint32_t id, const char *name)
+{
+    SaveResourceName(MSTX_RESOURCE_TYPE_OS_THREAD, id, name);
+}
+
+void NameDeviceCallback(int32_t id, const char *name)
+{
+    SaveResourceName(MSTX_RESOURCE_TYPE_DEVICE, static_cast<uint64_t>(id), name);
+}
+
+void NameStreamCallback(aclrtStream stream, const char *name)
+{
+    SaveResourceName(MSTX_RESOURCE_TYPE_STREAM, 0, name);
+    resourceNameAttributes.identifier.ptrValue = stream;
+}
+
+void NameEventCallback(aclrtEvent event, const char *name)
+{
+    SaveResourceName(MSTX_RESOURCE_TYPE_EVENT, 0, name);
+    resourceNameAttributes.identifier.ptrValue = event;
+}
+
+void NameCategoryCallback(uint32_t id, const char *name)
+{
+    SaveResourceName(MSTX_RESOURCE_TYPE_CATEGORY, id, name);
+    resourceNameAttributes.category = id;
+}
+
+mstxResourceHandle_t NameResourceCallback(mstxDomainHandle_t domain, const mstxResourceAttributes_t *attr)
+{
+    resourceNameAttributes = *attr;
+    resourceNameDomain = domain;
+    ++resourceNameCount;
+    return 1;
+}
+
+int RegisterNaming(mstxGetModuleFuncTableFunc getFuncTable)
+{
+    // Emulate an older tool which knows only the existing core modules.
+    if (std::getenv("MSTX_TEST_SKIP_NAMING") != nullptr) {
+        return MSTX_SUCCESS;
+    }
+    unsigned int size = 0;
+    mstxFuncTable table = nullptr;
+    if (getFuncTable(MSTX_API_MODULE_CORE_NAME, &table, &size) != MSTX_SUCCESS ||
+        size <= static_cast<unsigned int>(MSTX_API_CORE_RESOURCE_CREATE)) {
+        return MSTX_FAIL;
+    }
+    *table[MSTX_API_CORE_NAME_OS_THREAD] = reinterpret_cast<mstxFuncPointer>(NameThreadCallback);
+    *table[MSTX_API_CORE_NAME_DEVICE] = reinterpret_cast<mstxFuncPointer>(NameDeviceCallback);
+    *table[MSTX_API_CORE_NAME_STREAM] = reinterpret_cast<mstxFuncPointer>(NameStreamCallback);
+    *table[MSTX_API_CORE_NAME_EVENT] = reinterpret_cast<mstxFuncPointer>(NameEventCallback);
+    *table[MSTX_API_CORE_NAME_CATEGORY] = reinterpret_cast<mstxFuncPointer>(NameCategoryCallback);
+    *table[MSTX_API_CORE_RESOURCE_CREATE] = reinterpret_cast<mstxFuncPointer>(NameResourceCallback);
+    return MSTX_SUCCESS;
+}
+} // namespace
+
+extern "C" const mstxResourceAttributes_t *GetResourceNameAttributes()
+{
+    return &resourceNameAttributes;
+}
+
+extern "C" mstxDomainHandle_t GetResourceNameDomain()
+{
+    return resourceNameDomain;
+}
+
+extern "C" uint32_t GetResourceNameCount()
+{
+    return resourceNameCount;
+}
+
+extern "C" void ResetResourceNameRecord()
+{
+    resourceNameAttributes = {};
+    resourceNameDomain = nullptr;
+    resourceNameCount = 0;
+}
+
 extern "C" int InitInjectionMstx(mstxGetModuleFuncTableFunc getFuncTable)
 {
-    if (getFuncTableForCore(getFuncTable) != MSTX_SUCCESS || getFuncTableForCore2(getFuncTable) != MSTX_SUCCESS) {
+    if (getFuncTableForCore(getFuncTable) != MSTX_SUCCESS || getFuncTableForCore2(getFuncTable) != MSTX_SUCCESS ||
+        RegisterNaming(getFuncTable) != MSTX_SUCCESS) {
         return MSTX_FAIL;
     }
     return MSTX_SUCCESS;
