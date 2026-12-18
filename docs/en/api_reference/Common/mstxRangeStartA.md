@@ -41,11 +41,11 @@ mstx.range_start(message, stream)
 
 **Parameter Description<a id="zh-cn_topic_0000002016210401_section11506138144714"></a>**
 
-**Table 1** Parameter description
+**Table 1** Parameters
 
 |Parameter|Input/Output|Description|
 |--|--|--|
-|message|Input|message is a text marker that carries trace information.<br>Data type in C/C++: const char *.<br>In Python, message is a string. Defaults to None.<br>Length requirement for the input message string: MSPTI scenario: cannot exceed 255 bytes.<br>message cannot be a null pointer.|
+|message|Input|message is a text marker that carries trace information.<br>Data type in C/C++: const char *.<br>In Python, message is a string. Defaults to None.<br>Length requirement for the input message string: msPTI scenario: cannot exceed 255 bytes.<br>message cannot be a null pointer.|
 |stream|Input|stream indicates the thread that uses the mark.<br>Data type in C/C++: aclrtStream.<br>In Python, stream is an aclrtStream object. Defaults to None.<br>When set to nullptr, only the instantaneous event on the Host side is marked.<br>When set to a valid stream, the instantaneous events on the Host side and the corresponding Device side are marked.|
 
 **Returns<a id="zh-cn_topic_0000002016210401_section16621124213476"></a>**
@@ -102,7 +102,7 @@ If 0 is returned, it indicates failure.
 
 - **Python** Calling Method 2:
 
-    Directly use Python for development, reference the original mstx .so file via ctypes.CDLL("libms_tools_ext.so"), and use the APIs provided within it.
+    Directly use Python for development, reference the original mstx .so file via `ctypes.CDLL("libms_tools_ext.so")`, and use the APIs provided within it.
 
     ```py
     import mstx

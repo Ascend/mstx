@@ -35,13 +35,13 @@ mstxRangeId mstxDomainRangeStartA(mstxDomainHandle_t domain, const char *message
 
 **Parameter Description<a id="section11506138144714"></a>**
 
-**Table 1** Parameter description
+**Table 1** Parameters
 
 |Parameter|Input/Output|Description|
 |--|--|--|
 |domain|Input|Specified domain handle.|
-|message|Input|Pointer to the message string carried by the instrumentation.<br>Length requirement for the incoming message string: MSPTI scenario: cannot exceed 255 bytes.|
-|stream|Input|Stream used to execute the instrumentation task. When set to nullptr, only marks instantaneous events on the Host side. When set to a valid stream, marks instantaneous events on both the Host side and the corresponding Device side.|
+|message|Input|Pointer to the message string carried by the instrumentation.<br>Length requirement for the incoming message string: msPTI scenario: cannot exceed 255 bytes.|
+|stream|Input|Stream used to execute the instrumentation task. When set to `nullptr`, only marks instantaneous events on the host side. When set to a valid stream, marks instantaneous events on both the host side and the corresponding device side.|
 
 **Returns<a id="section16621124213476"></a>**
 

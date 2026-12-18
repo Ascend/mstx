@@ -28,12 +28,12 @@ Destroys the specified domain. The destroyed domain cannot be used again and mus
 **Prototype<a id="section1121883194711"></a>**
 
 ```c
-void mstxDomainDestroy (mstxDomainHandle_t domain)
+void mstxDomainDestroy(mstxDomainHandle_t domain)
 ```
 
 **Parameter Description<a id="section11506138144714"></a>**
 
-**Table 1** Parameter description
+**Table 1** Parameters
 
 |Parameter|Input/Output|Description|
 |--|--|--|

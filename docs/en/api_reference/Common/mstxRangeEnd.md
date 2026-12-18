@@ -41,7 +41,7 @@ mstx.range_end(range_id)
 
 **Parameter Description<a id="zh-cn_topic_0000001979850148_section11506138144714"></a>**
 
-**Table 1**  Parameter description
+**Table 1** Parameters
 
 | Parameter | Input/Output | Description |
 |--|--|--|
@@ -50,7 +50,7 @@ mstx.range_end(range_id)
 
 **Returns<a id="zh-cn_topic_0000001979850148_section16621124213476"></a>**
 
-If 0 is returned, it indicates failure.
+None
 
 **Example<a id="zh-cn_topic_0000001979850148_section377820328555"></a>**
 

@@ -23,7 +23,7 @@
 
 **Function<a id="zh-cn_topic_0000002180759810_section20806203412478"></a>**
 
-Registers memory pool secondary allocation. The user must ensure that the memory registered by RegionsRegister is within the range registered by [mstxMemHeapRegister](mstxMemHeapRegister.md); otherwise, the tool will report an out-of-bounds read/write.
+Registers secondary allocation of the memory pool. You must ensure that the memory registered by `mstxMemRegionsRegister` is within the range registered by [mstxMemHeapRegister](mstxMemHeapRegister.md). Otherwise, the tool will report an out-of-bounds read/write.
 
 **Prototype<a id="zh-cn_topic_0000002180759810_section1121883194711"></a>**
 
@@ -33,7 +33,7 @@ void mstxMemRegionsRegister(mstxDomainHandle_t domain, mstxMemRegionsRegisterBat
 
 **Parameter Description<a id="zh-cn_topic_0000002180759810_section11506138144714"></a>**
 
-**Table 1** Parameter description
+**Table 1** Parameters
 
 <a name="zh-cn_topic_0000002180759810_table827101275518"></a>
 <table><thead align="left"><tr id="zh-cn_topic_0000002180759810_row429121265517"><th class="cellrowborder" valign="top" width="28.65286528652865%" id="mcps1.2.4.1.1"><p id="zh-cn_topic_0000002180759810_p1329121214558"><a name="zh-cn_topic_0000002180759810_p1329121214558"></a><a name="zh-cn_topic_0000002180759810_p1329121214558"></a>Parameter</p>

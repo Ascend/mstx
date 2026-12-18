@@ -29,17 +29,17 @@ Creates a custom mstx domain.
 
 **Prototype<a id="section1121883194711"></a>**
 
-```python
+```c
 mstxDomainHandle_t mstxDomainCreateA(const char* id)
 ```
 
 **Parameter Description<a id="section11506138144714"></a>**
 
-**Table 1** Parameter description
+**Table 1** Parameters
 
 |Parameter|Input/Output|Description|
 |--|--|--|
-|id|Input|Name of the domain to be created.<br>Data Type: const char *.<br>The default domain name is globalDomain.<br>The maximum length is 1,023 bytes. Only digits, uppercase and lowercase letters, and underscores (_) are supported.<br>MSPTI scenario: cannot exceed 255 bytes.<br>Non-MSPTI scenarios (such as the msprof command line and Ascend PyTorch Profiler): cannot exceed 1,024 bytes.|
+|id|Input|Name of the domain to be created.<br>Data Type: const char *.<br>The default domain name is globalDomain.<br>The maximum length is 1,023 bytes. Only digits, uppercase and lowercase letters, and underscores (_) are supported.<br>msPTI scenario: cannot exceed 255 bytes.<br>Non-msPTI scenarios (such as the msprof CLI and Ascend PyTorch Profiler): cannot exceed 1,024 bytes.|
 
 **Returns<a id="section16621124213476"></a>**
 
@@ -47,6 +47,6 @@ Returns a valid domain handle, indicating that the API is executed successfully;
 
 **Example<a id="zh-cn_topic_0000002180600114_section16621124213476"></a>**
 
-```python
+```c
 mstxDomainHandle_t domain = mstxDomainCreateA("sample")
 ```

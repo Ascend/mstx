@@ -35,7 +35,7 @@ void mstxDomainRangeEnd(mstxDomainHandle_t domain, mstxRangeId id)
 
 **Parameter Description<a id="section11506138144714"></a>**
 
-**Table 1** Parameter description
+**Table 1** Parameters
 
 |Parameter|Input/Output|Description|
 |--|--|--|

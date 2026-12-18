@@ -31,25 +31,25 @@ Invalid value 0, indicating that no tool has launched the program.
 #define MSTX_TOOL_INVALID_ID 0x0
 ```  
 
-0x1000, indicating that the program is launched by [msprof Model Tuning Tool](https://www.hiascend.com/document/detail/en/canncommercial/83RC1/devaids/Profiling/atlasprofiling_16_0010.html) or [msPTI](https://www.hiascend.com/document/detail/en/canncommercial/83RC1/devaids/Profiling/atlasprofiling_16_1153.html)
+0x1000, indicating that the program is launched by [msProf Model Tuning Tool](https://gitcode.com/cann/oam-tools/blob/9.3.0/docs/en/user_guide/profiling/msprof_cmd/general_collect_commands.md) or [msPTI](https://gitcode.com/Ascend/mspti/blob/26.3.0/docs/en/user_guide/mspti_user_guide.md)
 
 ```c
 #define MSTX_TOOL_MSPROF_ID 0x1000
 ```
 
-0x1001, indicating that the program is launched by the [Operator Tuning (msProf)](https://www.hiascend.com/document/detail/en/canncommercial/83RC1/devaids/optool/atlasopdev_16_0082.html) tool
+0x1001, indicating that the program is launched by the [Operator Tuning (msOpProf)](https://gitcode.com/Ascend/msopprof/blob/26.3.0/docs/en/user_guide/msopprof_user_guide.md) tool
 
 ```c
 #define MSTX_TOOL_MSOPPROF_ID 0x1001
 ```     
 
-0x1002, indicating that the program is launched by the [Exception Detection (msSanitizer)](https://www.hiascend.com/document/detail/en/canncommercial/83RC1/devaids/optool/atlasopdev_16_0039.html) tool
+0x1002, indicating that the program is launched by the [Exception Detection (msSanitizer)](https://gitcode.com/Ascend/mssanitizer/blob/26.3.0/docs/en/user_guide/mssanitizer_user_guide.md) tool
 
 ```c
 #define MSTX_TOOL_MSSANITIZER_ID 0x1002  
 ```
 
-0x1003, indicating that the program is launched by the [msLeaks Memory Leak Detection Tool](https://www.hiascend.com/document/detail/en/canncommercial/83RC1/devaids/msleaks/atlas_msleaks_0001.html)
+0x1003, indicating that the program is launched by the [msLeaks Memory Leak Detection Tool](https://gitcode.com/Ascend/msmemscope/blob/26.3.0/docs/en/user_guide/memory_analysis.md)
 
 ```c
 #define MSTX_TOOL_MSLEAKS_ID 0x1003      
@@ -63,7 +63,7 @@ void mstxGetToolId(uint64 *id)
 
 **Parameter Description<a id="zh-cn_topic_0000002446914857_section11506138144714"></a>**
 
-**Table 1** Parameter description
+**Table 1** Parameters
 
 |Parameter|Input/Output|Description|
 |--|--|--|

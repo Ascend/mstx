@@ -33,7 +33,7 @@ mstxMemHeapHandle_t mstxMemHeapRegister(mstxDomainHandle_t domain, mstxMemHeapDe
 
 **Parameter Description<a id="zh-cn_topic_0000002216005989_section11506138144714"></a>**
 
-**Table 1**  Parameter description
+**Table 1**  Parameters
 
 <a name="zh-cn_topic_0000002216005989_table827101275518"></a>
 <table><thead align="left"><tr id="zh-cn_topic_0000002216005989_row429121265517"><th class="cellrowborder" valign="top" width="16.881688168816883%" id="mcps1.2.4.1.1"><p id="zh-cn_topic_0000002216005989_p1329121214558"><a name="zh-cn_topic_0000002216005989_p1329121214558"></a><a name="zh-cn_topic_0000002216005989_p1329121214558"></a>Parameter</p>
