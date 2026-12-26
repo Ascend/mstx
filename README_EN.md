@@ -17,6 +17,7 @@ English | [简体中文](./README.md)
 
 <span style="font-size:14px;">
 
+🔹 **[Dec 19, 2026]**: The MindStudio Tools Extension Library 26.3.0 is released with a C/C++ unit test 80% line coverage gate, improved Chinese and English documentation, and CI pipeline governance. For details, see [Release Notes](https://gitcode.com/Ascend/mstx/releases/tag/tag_MindStudio_26.3.0.B090_001).  
 🔹 **[Dec 31, 2025]**: The MindStudio Tools Extension Library project is now fully open source.
 
 </span>
