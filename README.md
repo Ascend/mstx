@@ -17,6 +17,7 @@
 
 <span style="font-size:14px;">
 
+🔹 **[2026.12.19]**：MindStudio Tools Extension Library 26.3.0 版本发布，接入 C/C++ 单元测试 80% 行覆盖率门禁，完善中英文资料并推进 CI 流水线治理，详情请参见《[版本说明](https://gitcode.com/Ascend/mstx/releases/tag/tag_MindStudio_26.3.0.B090_001)》。  
 🔹 **[2025.12.31]**：MindStudio Tools Extension Library 项目全面开源
 
 </span>
