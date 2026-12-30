@@ -103,7 +103,7 @@ typedef struct mstxMemPermissionsAssignBatch_t {
 
 **调用示例<a id="zh-cn_topic_0000002216005989_section377820328555"></a>**
 
-```c
+```cpp
 // 假定 handles 已由 mstxMemRegionsRegister 初始化
 mstxMemRegionHandle_t handles[2];
 

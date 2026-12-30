@@ -71,7 +71,7 @@ typedef mstxMemHeap_t* mstxMemHeapHandle_t;</pre>
 
 **调用示例<a id="zh-cn_topic_0000002215920417_section7800053122316"></a>**
 
-```cpp
+```c
 mstxMemHeapDesc_t heapDesc{};
 mstxMemHeapHandle_t memPool = mstxMemHeapRegister(globalDomain, &heapDesc); // 注册内存池
 ...

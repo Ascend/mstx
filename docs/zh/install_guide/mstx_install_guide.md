@@ -72,7 +72,7 @@ python3 build.py test
 
 将whl包拷贝到运行环境中（本机安装无需拷贝），执行如下安装操作：
 
-```shell
+```bash
 cd ~/mstx/artifacts
 pip3 install mstx-xxxxx.whl
 ```
@@ -81,7 +81,7 @@ pip3 install mstx-xxxxx.whl
 
 安装完成后，执行以下命令验证工具是否安装成功：
 
-```shell
+```bash
 python3 -c "import mstx; print('All is OK')"
 ```
 

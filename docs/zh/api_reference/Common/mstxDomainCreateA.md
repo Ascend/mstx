@@ -23,7 +23,7 @@
 
 **功能说明<a id="section20806203412478"></a>**
 
-创建自定义的mstx域。
+创建自定义的msTX域。
 
 **domain（域）**：用于对打点数据进行划分，便于用户自定义管理打点数据，不指定domain的打点数据均属于默认域（域名：default）。默认情况下，所有打点数据均属于默认域。
 
@@ -39,7 +39,7 @@ mstxDomainHandle_t mstxDomainCreateA(const char* id)
 
 |参数名|输入/输出|说明|
 |--|--|--|
-|id|输入|要创建的域的名称。<br>数据类型：const char *。<br>默认域名为globalDomain。<br>最大长度为1023字节，仅支持数字、大小写字母和_符号。<br>MSPTI场景：不能超过255字节。<br>非MSPTI场景（例如msProf命令行、Ascend PyTorch Profiler）：不能超过1023字节。|
+|id|输入|要创建的域的名称。<br>数据类型：const char *。<br>默认域名为globalDomain。<br>最大长度为1023字节，仅支持数字、大小写字母和_符号。<br>msPTI场景：不能超过255字节。<br>非msPTI场景（例如msProf命令行、Ascend PyTorch Profiler）：不能超过1023字节。|
 
 **返回值说明<a id="section16621124213476"></a>**
 

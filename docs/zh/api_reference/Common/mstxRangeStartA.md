@@ -45,7 +45,7 @@ mstx.range_start(message, stream)
 
 |参数|输入/输出|说明|
 |--|--|--|
-|message|输入|message为标记的文字，携带打点信息。<br>C/C++中数据类型：const char *。<br>Python中，message为字符串。默认None。<br>传入的message字符串长度要求：MSPTI场景：不能超过255字节。<br>message不能传入空指针。|
+|message|输入|message为标记的文字，携带打点信息。<br>C/C++中数据类型：const char *。<br>Python中，message为字符串。默认None。<br>传入的message字符串长度要求：msPTI场景：不能超过255字节。<br>message不能传入空指针。|
 |stream|输入|stream表示使用mark的线程。<br>C/C++中数据类型：aclrtStream。<br>Python中stream是aclrtStream对象。默认None。<br>配置为nullptr时，只标记Host侧的瞬时事件。<br>配置为有效的stream时，标记Host侧和对应Device侧的瞬时事件。|
 
 **返回值说明<a id="zh-cn_topic_0000002016210401_section16621124213476"></a>**
@@ -66,8 +66,7 @@ mstx.range_start(message, stream)
     mstxRangeId id = mstxRangeStartA(message, NULL);
     ...
     // Run op
-    if
-    (!opRunner.RunOp()) {
+    if (!opRunner.RunOp()) {
     ERROR_LOG("Run op failed");
     return false;
     }
@@ -102,7 +101,7 @@ mstx.range_start(message, stream)
 
 - **Python**调用方法二：
 
-    直接使用Python开发，通过ctypes.CDLL("libms_tools_ext.so")直接引用原mstx的so文件，并使用其中提供的API。
+    直接使用Python开发，通过ctypes.CDLL("libms_tools_ext.so")直接引用原msTX的so文件，并使用其中提供的API。
 
     ```py
     import mstx

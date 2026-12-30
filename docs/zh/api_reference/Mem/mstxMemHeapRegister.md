@@ -101,7 +101,7 @@ typedef struct mstxMemHeapDesc_t {
 
 **调用示例<a id="zh-cn_topic_0000002216005989_section377820328555"></a>**
 
-```c
+```cpp
 mstxMemVirtualRangeDesc_t rangeDesc = {};
     rangeDesc.deviceId = deviceId;       // 设备编号
     rangeDesc.ptr = gm;                  // 注册的内存池gm首地址
